@@ -10,14 +10,14 @@ namespace AtlyssLazyFishing
 {
     public partial class Form1 : Form
     {
-        // --- Элементы интерфейса ---
+        // --- Р­Р»РµРјРµРЅС‚С‹ РёРЅС‚РµСЂС„РµР№СЃР° ---
         private Label labelInfo;
         private Button btnSelectArea;
         private Button btnPickColor;
         private Panel colorPreview;
         private CheckBox chkOverlay;
 
-        // Настройки
+        // РќР°СЃС‚СЂРѕР№РєРё
         private Label lblPullDelay;
         private NumericUpDown numPullDelay;
         private Label lblCastDelay;
@@ -29,7 +29,7 @@ namespace AtlyssLazyFishing
         private Button btnLang;
         private TextBox txtLog;
 
-        // --- Переменные бота ---
+        // --- РџРµСЂРµРјРµРЅРЅС‹Рµ Р±РѕС‚Р° ---
         private bool isRunning = false;
         private bool isEnglish = false;
         private InputSimulator inputSim = new InputSimulator();
@@ -39,7 +39,7 @@ namespace AtlyssLazyFishing
         private OverlayForm overlayForm;
         private SelectionForm activeSelectionForm = null;
 
-        // --- WinAPI для хоткеев ---
+        // --- WinAPI РґР»СЏ С…РѕС‚РєРµРµРІ ---
         [DllImport("user32.dll")]
         private static extern bool RegisterHotKey(IntPtr hWnd, int id, int fsModifiers, int vlc);
         [DllImport("user32.dll")]
@@ -109,7 +109,7 @@ namespace AtlyssLazyFishing
             chkOverlay.CheckedChanged += (s, e) => UpdateOverlay();
             this.Controls.Add(chkOverlay);
 
-            // --- БЛОК НАСТРОЕК ---
+            // --- Р‘Р›РћРљ РќРђРЎРўР РћР•Рљ ---
             Label separator = new Label() { BorderStyle = BorderStyle.Fixed3D, Height = 2, Width = 310, Location = new Point(15, 200) };
             this.Controls.Add(separator);
 
@@ -128,7 +128,7 @@ namespace AtlyssLazyFishing
             chkAutoCast = new CheckBox() { Location = new Point(15, 270), AutoSize = true, Checked = false };
             this.Controls.Add(chkAutoCast);
 
-            // --- БЛОК СТАРТА И ЛОГОВ ---
+            // --- Р‘Р›РћРљ РЎРўРђР РўРђ Р Р›РћР“РћР’ ---
             Label separator2 = new Label() { BorderStyle = BorderStyle.Fixed3D, Height = 2, Width = 310, Location = new Point(15, 300) };
             this.Controls.Add(separator2);
 
@@ -156,7 +156,7 @@ namespace AtlyssLazyFishing
             this.Controls.Add(txtLog);
         }
 
-        // --- Логика перевода ---
+        // --- Р›РѕРіРёРєР° РїРµСЂРµРІРѕРґР° ---
         private void ToggleLanguage()
         {
             isEnglish = !isEnglish;
@@ -182,22 +182,22 @@ namespace AtlyssLazyFishing
             }
             else
             {
-                // Аккуратный список в один столбик
-                labelInfo.Text = "1. [F7] Выдели зону сканирования.\n2. Дождись '!' и нажми [F8] для пипетки.\n3. Настрой задержки (если нужно).\n4. Нажми [F9] для Старта / Стопа.";
-                btnSelectArea.Text = "1. Выделить Зону [F7]";
-                btnPickColor.Text = "2. Пипетка цвета [F8]";
-                chkOverlay.Text = "Показывать зеленую рамку на экране";
+                // РђРєРєСѓСЂР°С‚РЅС‹Р№ СЃРїРёСЃРѕРє РІ РѕРґРёРЅ СЃС‚РѕР»Р±РёРє
+                labelInfo.Text = "1. [F7] Р’С‹РґРµР»Рё Р·РѕРЅСѓ СЃРєР°РЅРёСЂРѕРІР°РЅРёСЏ.\n2. Р”РѕР¶РґРёСЃСЊ '!' Рё РЅР°Р¶РјРё [F8] РґР»СЏ РїРёРїРµС‚РєРё.\n3. РќР°СЃС‚СЂРѕР№ Р·Р°РґРµСЂР¶РєРё (РµСЃР»Рё РЅСѓР¶РЅРѕ).\n4. РќР°Р¶РјРё [F9] РґР»СЏ РЎС‚Р°СЂС‚Р° / РЎС‚РѕРїР°.";
+                btnSelectArea.Text = "1. Р’С‹РґРµР»РёС‚СЊ Р—РѕРЅСѓ [F7]";
+                btnPickColor.Text = "2. РџРёРїРµС‚РєР° С†РІРµС‚Р° [F8]";
+                chkOverlay.Text = "РџРѕРєР°Р·С‹РІР°С‚СЊ Р·РµР»РµРЅСѓСЋ СЂР°РјРєСѓ РЅР° СЌРєСЂР°РЅРµ";
 
-                lblPullDelay.Text = "Задержка вытягивания (мс):";
-                lblCastDelay.Text = "Задержка заброса (мс):";
-                chkAutoCast.Text = "Авто-заброс при старте (нажмет F)";
+                lblPullDelay.Text = "Р—Р°РґРµСЂР¶РєР° РІС‹С‚СЏРіРёРІР°РЅРёСЏ (РјСЃ):";
+                lblCastDelay.Text = "Р—Р°РґРµСЂР¶РєР° Р·Р°Р±СЂРѕСЃР° (РјСЃ):";
+                chkAutoCast.Text = "РђРІС‚Рѕ-Р·Р°Р±СЂРѕСЃ РїСЂРё СЃС‚Р°СЂС‚Рµ (РЅР°Р¶РјРµС‚ F)";
 
-                btnStartStop.Text = "3. СТАРТ / СТОП [F9]";
-                labelStatus.Text = isRunning ? "Статус: РАБОТАЕТ" : "Статус: ОСТАНОВЛЕН";
+                btnStartStop.Text = "3. РЎРўРђР Рў / РЎРўРћРџ [F9]";
+                labelStatus.Text = isRunning ? "РЎС‚Р°С‚СѓСЃ: Р РђР‘РћРўРђР•Рў" : "РЎС‚Р°С‚СѓСЃ: РћРЎРўРђРќРћР’Р›Р•Рќ";
             }
         }
 
-        // --- Система Логирования ---
+        // --- РЎРёСЃС‚РµРјР° Р›РѕРіРёСЂРѕРІР°РЅРёСЏ ---
         private void AddLog(string msg)
         {
             if (this.InvokeRequired)
@@ -216,7 +216,7 @@ namespace AtlyssLazyFishing
         private int GetCastDelay() => (int)this.Invoke((Func<int>)(() => (int)numCastDelay.Value));
         private bool GetAutoCast() => (bool)this.Invoke((Func<bool>)(() => chkAutoCast.Checked));
 
-        // --- Обработка Хоткеев ---
+        // --- РћР±СЂР°Р±РѕС‚РєР° РҐРѕС‚РєРµРµРІ ---
         protected override void WndProc(ref Message m)
         {
             if (m.Msg == 0x0312)
@@ -239,7 +239,7 @@ namespace AtlyssLazyFishing
             base.OnFormClosing(e);
         }
 
-        // --- Инструменты ---
+        // --- РРЅСЃС‚СЂСѓРјРµРЅС‚С‹ ---
         private void StartAreaSelection()
         {
             if (activeSelectionForm != null)
@@ -257,7 +257,7 @@ namespace AtlyssLazyFishing
                 {
                     scanArea = activeSelectionForm.SelectedArea;
                     UpdateOverlay();
-                    AddLog(isEnglish ? $"Area selected: {scanArea.Width}x{scanArea.Height}" : $"Зона выделена: {scanArea.Width}x{scanArea.Height}");
+                    AddLog(isEnglish ? $"Area selected: {scanArea.Width}x{scanArea.Height}" : $"Р—РѕРЅР° РІС‹РґРµР»РµРЅР°: {scanArea.Width}x{scanArea.Height}");
                 }
             }
             activeSelectionForm = null;
@@ -280,7 +280,7 @@ namespace AtlyssLazyFishing
                 {
                     targetColor = activeSelectionForm.SelectedColor;
                     colorPreview.BackColor = targetColor;
-                    AddLog(isEnglish ? $"Color picked: RGB({targetColor.R}, {targetColor.G}, {targetColor.B})" : $"Цвет выбран: RGB({targetColor.R}, {targetColor.G}, {targetColor.B})");
+                    AddLog(isEnglish ? $"Color picked: RGB({targetColor.R}, {targetColor.G}, {targetColor.B})" : $"Р¦РІРµС‚ РІС‹Р±СЂР°РЅ: RGB({targetColor.R}, {targetColor.G}, {targetColor.B})");
                 }
             }
             activeSelectionForm = null;
@@ -299,13 +299,13 @@ namespace AtlyssLazyFishing
             }
         }
 
-        // --- Логика Бота ---
+        // --- Р›РѕРіРёРєР° Р‘РѕС‚Р° ---
         private void ToggleBot()
         {
             if (scanArea == Rectangle.Empty || targetColor == Color.Empty || targetColor == Color.Gray)
             {
-                string msg = isEnglish ? "Select area (F7) and color (F8) first!" : "Сначала выдели зону (F7) и цвет (F8)!";
-                MessageBox.Show(msg, isEnglish ? "Error" : "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                string msg = isEnglish ? "Select area (F7) and color (F8) first!" : "РЎРЅР°С‡Р°Р»Р° РІС‹РґРµР»Рё Р·РѕРЅСѓ (F7) Рё С†РІРµС‚ (F8)!";
+                MessageBox.Show(msg, isEnglish ? "Error" : "РћС€РёР±РєР°", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -313,25 +313,25 @@ namespace AtlyssLazyFishing
 
             if (isRunning)
             {
-                labelStatus.Text = isEnglish ? "Status: RUNNING" : "Статус: РАБОТАЕТ";
+                labelStatus.Text = isEnglish ? "Status: RUNNING" : "РЎС‚Р°С‚СѓСЃ: Р РђР‘РћРўРђР•Рў";
                 labelStatus.ForeColor = Color.DarkGreen;
                 Task.Run(() => FishingLoop());
             }
             else
             {
-                labelStatus.Text = isEnglish ? "Status: STOPPED" : "Статус: ОСТАНОВЛЕН";
+                labelStatus.Text = isEnglish ? "Status: STOPPED" : "РЎС‚Р°С‚СѓСЃ: РћРЎРўРђРќРћР’Р›Р•Рќ";
                 labelStatus.ForeColor = Color.DarkRed;
             }
         }
 
         private async Task FishingLoop()
         {
-            AddLog(isEnglish ? "Bot started. Waiting..." : "Бот запущен. Ожидание...");
+            AddLog(isEnglish ? "Bot started. Waiting..." : "Р‘РѕС‚ Р·Р°РїСѓС‰РµРЅ. РћР¶РёРґР°РЅРёРµ...");
 
             if (GetAutoCast())
             {
                 int cDelay = GetCastDelay();
-                AddLog(isEnglish ? $"Auto-casting rod... (Wait {cDelay}ms)" : $"Авто-заброс удочки... (Ожидание {cDelay}мс)");
+                AddLog(isEnglish ? $"Auto-casting rod... (Wait {cDelay}ms)" : $"РђРІС‚Рѕ-Р·Р°Р±СЂРѕСЃ СѓРґРѕС‡РєРё... (РћР¶РёРґР°РЅРёРµ {cDelay}РјСЃ)");
                 inputSim.Keyboard.KeyPress(VirtualKeyCode.VK_F);
                 await Task.Delay(cDelay);
             }
@@ -353,22 +353,22 @@ namespace AtlyssLazyFishing
                     int pDelay = GetPullDelay();
                     int cDelay = GetCastDelay();
 
-                    AddLog(isEnglish ? $"Bite! Pulling fish... (Wait {pDelay}ms)" : $"Поклевка! Вытягиваем... (Ожидание {pDelay}мс)");
+                    AddLog(isEnglish ? $"Bite! Pulling fish... (Wait {pDelay}ms)" : $"РџРѕРєР»РµРІРєР°! Р’С‹С‚СЏРіРёРІР°РµРј... (РћР¶РёРґР°РЅРёРµ {pDelay}РјСЃ)");
                     inputSim.Keyboard.KeyPress(VirtualKeyCode.VK_F);
                     await Task.Delay(pDelay);
 
                     if (!isRunning) break;
 
-                    AddLog(isEnglish ? $"Casting rod... (Wait {cDelay}ms)" : $"Закидываем удочку... (Ожидание {cDelay}мс)");
+                    AddLog(isEnglish ? $"Casting rod... (Wait {cDelay}ms)" : $"Р—Р°РєРёРґС‹РІР°РµРј СѓРґРѕС‡РєСѓ... (РћР¶РёРґР°РЅРёРµ {cDelay}РјСЃ)");
                     inputSim.Keyboard.KeyPress(VirtualKeyCode.VK_F);
                     await Task.Delay(cDelay);
 
-                    AddLog(isEnglish ? "Waiting for fish..." : "Ждем рыбу...");
+                    AddLog(isEnglish ? "Waiting for fish..." : "Р–РґРµРј СЂС‹Р±Сѓ...");
                 }
 
                 await Task.Delay(100);
             }
-            AddLog(isEnglish ? "Bot stopped." : "Бот остановлен.");
+            AddLog(isEnglish ? "Bot stopped." : "Р‘РѕС‚ РѕСЃС‚Р°РЅРѕРІР»РµРЅ.");
         }
 
         private Bitmap CaptureScreen(Rectangle rect)
@@ -402,7 +402,7 @@ namespace AtlyssLazyFishing
     }
 
     // =========================================================================
-    // Вспомогательные классы
+    // Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Рµ РєР»Р°СЃСЃС‹
     // =========================================================================
 
     public enum SelectionMode { Area, Color }
